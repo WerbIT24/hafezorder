@@ -1355,8 +1355,8 @@ V.home = () => {
   </section>
 
   <section class="ceo">
-    <div class="ph"><img src="${window.IMG['img/ali.jpg']}" alt="آقای علی، مدیرعامل شرکت پخش حافظ خورشید جنوب" loading="lazy"></div>
-    <div><span class="gold">مدیریت</span><h2>آقای علی</h2><p><b>مدیرعامل شرکت پخش حافظ خورشید جنوب</b></p>
+    <div class="ph"><img src="${window.IMG['img/ali.jpg']}" alt="آقای علی شریعت، مدیرعامل شرکت پخش حافظ خورشید جنوب" loading="lazy"></div>
+    <div><span class="gold">مدیریت</span><h2>آقای علی شریعت</h2><p><b>مدیرعامل شرکت پخش حافظ خورشید جنوب</b></p>
     <p>ما در شیراز محصولات آرایشی و مراقبت پوست اورجینال را مستقیم تأمین می‌کنیم و با ضمانت اصالت کالا به مشتریان و همکاران در سراسر ایران می‌رسانیم.</p>
     <a class="btn" href="#about">درباره ما</a> <a class="btn o" href="#contact">تماس با ما</a></div>
   </section>
@@ -1539,7 +1539,7 @@ V['account-b2b'] = () => {
   const st = S.user.b2b;
   return accShell('account-b2b',`<h1>حساب همکاری (عمده)</h1>
   ${st==='approved'?'<div class="ok">حساب همکاری شما فعال است.</div>':st==='pending'?'<div class="hint gold">درخواست شما در انتظار تأیید مدیریت است.</div>':'<p>برای دریافت قیمت همکار، از صفحه <a href="#b2b" style="color:var(--btn)">فروش عمده</a> درخواست دهید.</p>'}
-  <div class="box" style="margin-top:14px"><b>نسخه نمایشی:</b> در نسخه نهایی، آقای علی درخواست را در پنل مدیریت تأیید می‌کند. برای دیدن قیمت‌های همکار اینجا شبیه‌سازی کنید:
+  <div class="box" style="margin-top:14px"><b>نسخه نمایشی:</b> در نسخه نهایی، آقای علی شریعت درخواست را در پنل مدیریت تأیید می‌کند. برای دیدن قیمت‌های همکار اینجا شبیه‌سازی کنید:
   <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-b2b="approved">تأیید (شبیه‌سازی)</button><button class="btn o" data-b2b="none">مشتری عادی</button></div></div>`);
 };
 V.wishlist = () => { const l=S.wish.map(byId).filter(Boolean); const b=`<h1>علاقه‌مندی‌ها</h1><p>اگر کالایی ناموجود شد یا قیمتش کم شد، پیامک می‌گیرید.</p><div class="grid">${l.map(card).join('')||'<p>لیست علاقه‌مندی خالی است.</p>'}</div>`; return S.user?accShell('wishlist',b):crumb(['علاقه‌مندی‌ها'])+b; };
@@ -1584,9 +1584,9 @@ V.about = () => `${crumb(['درباره ما'])}<div class="about">
   <p><b>شرکت پخش حافظ خورشید جنوب</b> از شیراز، محصولات آرایشی و مراقبت پوست اورجینال را از برندهای معتبر کره‌ای و اروپایی به مشتریان در سراسر ایران و به همکاران (آرایشگاه‌ها و فروشگاه‌ها) عرضه می‌کند.</p>
   <p>هدف ما ساده است: محصول اصل، قیمت منصفانه و ارسال سریع. همه کالاها با <b>ضمانت اصالت</b> فروخته می‌شوند و تیم ما برای انتخاب محصول مناسب پوست شما در تلگرام، واتس‌اپ و ایتا پاسخگوست.</p>
   <div class="cards3"><div><b>اصالت کالا</b><br><small>تأمین مستقیم و ضمانت اصالت</small></div><div><b>ارسال سراسری</b><br><small>پست و تیپاکس، رایگان در شیراز</small></div><div><b>فروش عمده</b><br><small>قیمت ویژه همکاران</small></div></div>
-  <p style="margin-top:16px"><b>مدیریت:</b> آقای علی – مدیرعامل شرکت پخش حافظ خورشید جنوب</p>
+  <p style="margin-top:16px"><b>مدیریت:</b> آقای علی شریعت – مدیرعامل شرکت پخش حافظ خورشید جنوب</p>
   <p class="hint">فروشگاه حضوری ما در شیراز به‌زودی افتتاح می‌شود.</p></div>
-  <div class="ph"><img src="${window.IMG['img/ali.jpg']}" alt="مدیریت شرکت پخش حافظ خورشید جنوب"></div></div>`;
+  <div class="ph"><img src="${window.IMG['img/ali.jpg']}" alt="آقای علی شریعت، مدیرعامل شرکت پخش حافظ خورشید جنوب"></div></div>`;
 
 V.contact = () => `${crumb(['تماس با ما'])}<h1>تماس با ما</h1><div class="two contact">
   <div>
