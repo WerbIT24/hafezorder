@@ -272,6 +272,12 @@ footer .copy{border-top:1px solid #ffffff22;margin-top:22px;padding-block:14px;f
 .toast.on{opacity:1}
 .sample{font-size:12px;color:var(--mu);text-align:center;padding:6px}
 
+/* CEO block on home */
+.ceo{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:center;background:linear-gradient(110deg,var(--pink),var(--pink2));border-radius:24px;padding:0 28px;margin-block:22px;overflow:hidden}
+.ceo .ph img{max-height:380px;margin:auto;margin-top:18px}
+.ceo h2{font-size:clamp(24px,3vw,34px);margin:4px 0}
+.ceo .gold{color:#8a6a20;font-weight:700}
+.ceo .btn{margin-top:6px}
 @media(max-width:980px){
  .hero{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(2,minmax(0,1fr))}
  .catg{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -291,6 +297,7 @@ footer .copy{border-top:1px solid #ffffff22;margin-top:22px;padding-block:14px;f
  .shop{grid-template-columns:minmax(0,1fr)}
  .filters{display:none;position:static}.filters.open{display:block}
  .fbtn{display:inline-flex}
+ .ceo{grid-template-columns:minmax(0,1fr);padding:20px 18px 0;text-align:center}.ceo .ph{order:2}.ceo .ph img{max-height:300px}
  .pd{grid-template-columns:minmax(0,1fr);grid-template-areas:"gal" "info" "buy"}
  .top .wrap{justify-content:center;padding-block:5px}.top .l:last-child{display:none}
  .side{grid-template-columns:minmax(0,1fr)}.side a{min-height:120px}.side a:nth-child(2) img{display:none}
@@ -1347,6 +1354,13 @@ V.home = () => {
     <div>${ICON.card}<span><b>پرداخت امن</b><small>زرین‌پال و پرداخت در محل (شیراز)</small></span></div>
   </section>
 
+  <section class="ceo">
+    <div class="ph"><img src="${window.IMG['img/ali.jpg']}" alt="آقای علی، مدیرعامل شرکت پخش حافظ خورشید جنوب" loading="lazy"></div>
+    <div><span class="gold">مدیریت</span><h2>آقای علی</h2><p><b>مدیرعامل شرکت پخش حافظ خورشید جنوب</b></p>
+    <p>ما در شیراز محصولات آرایشی و مراقبت پوست اورجینال را مستقیم تأمین می‌کنیم و با ضمانت اصالت کالا به مشتریان و همکاران در سراسر ایران می‌رسانیم.</p>
+    <a class="btn" href="#about">درباره ما</a> <a class="btn o" href="#contact">تماس با ما</a></div>
+  </section>
+
   <section><div class="sh"><h2>جدیدترین محصولات</h2><a href="#shop">مشاهده همه ←</a></div><div class="row">${fresh.map(card).join('')}</div></section>
 
   <section class="promo">
@@ -1626,7 +1640,8 @@ function timer(){
 function slider(){
   const sl=$('#slides'); if(!sl) return;
   const dots=[...document.querySelectorAll('#dots button')];
-  const go=i=>sl.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});
+  const dir=getComputedStyle(sl).direction==='rtl'?-1:1;
+  const go=i=>sl.scrollTo({left:dir*i*sl.clientWidth,behavior:'smooth'}); // فقط خود اسلایدر اسکرول می‌شود، نه صفحه
   dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);clearInterval(slider.i)}));
   sl.addEventListener('scroll',()=>{const i=Math.round(Math.abs(sl.scrollLeft)/sl.clientWidth);dots.forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true});
   clearInterval(slider.i); let k=0; slider.i=setInterval(()=>{ if(!document.body.contains(sl)) return clearInterval(slider.i); k=(k+1)%3; go(k); },6000);
